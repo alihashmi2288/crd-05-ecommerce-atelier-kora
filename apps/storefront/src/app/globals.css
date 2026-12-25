@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+   :root {
+      /* Warm Alabaster Stone Canvas — #F7F5F2 */
+      --background: 36 24% 96%;
+      /* Deep Charcoal Ink — #1E1D1B */
+      --foreground: 40 5% 11%;
+
+      /* Pure Chalk Surface — #FFFFFF */
+      --card: 0 0% 100%;
+      --card-foreground: 40 5% 11%;
+
+      --popover: 0 0% 100%;
+      --popover-foreground: 40 5% 11%;
+
+      /* Primary Action: Deep Charcoal — #1E1D1B */
+      --primary: 40 5% 11%;
+      --primary-foreground: 36 24% 96%;
+
+      /* Warm Linen Secondary — #EFECE6 */
+      --secondary: 40 20% 92%;
+      --secondary-foreground: 40 5% 11%;
+
+      /* Muted Stone & Warm Slate Ink (#5E5B55, >5.8:1 AA) */
+      --muted: 40 18% 92%;
+      --muted-foreground: 40 5% 35%;
+
+      /* Soft Linen Hover Accent */
+      --accent: 38 18% 90%;
+      --accent-foreground: 40 5% 11%;
+
+      /* Muted Olive Brand Accent — #4A5D4E */
+      --olive: 133 11% 33%;
+      --olive-foreground: 36 24% 96%;
+
+      /* Architectural Umber Secondary Accent — #6B5443 */
+      --umber: 25 23% 34%;
+      --umber-foreground: 0 0% 100%;
+
+      /* Kiln Rust Destructive — #8C3B2B */
+      --destructive: 10 53% 36%;
+      --destructive-foreground: 36 24% 96%;
+
+      /* Limestone Hairline — #E1DCD3 */
+      --border: 38 18% 85%;
+      --input: 38 18% 85%;
+      --ring: 133 11% 33%;
+
+      --radius: 0.5rem;
+
+      --chart-1: 133 11% 33%;
+      --chart-2: 25 23% 34%;
+      --chart-3: 40 10% 45%;
+      --chart-4: 38 22% 72%;
+      --chart-5: 10 53% 36%;
+   }
+
+   .dark {
+      /* Warm Obsidian Canvas — #161513 */
+      --background: 40 7% 8%;
+      /* Soft Off-White Ink — #F2EFE9 */
+      --foreground: 40 24% 93%;
+
+      /* Elevated Surface — #201E1B */
+      --card: 36 8% 12%;
+      --card-foreground: 40 24% 93%;
+
+      --popover: 36 8% 12%;
+      --popover-foreground: 40 24% 93%;
+
+      --primary: 40 24% 93%;
+      --primary-foreground: 40 7% 8%;
+
+      --secondary: 34 8% 16%;
+      --secondary-foreground: 40 24% 93%;
+
+      --muted: 34 8% 16%;
+      --muted-foreground: 34 8% 64%;
+
+      --accent: 34 8% 18%;
+      --accent-foreground: 40 24% 93%;
+
+      /* Desaturated Olive for Dark Contrast — #8FA894 */
+      --olive: 132 13% 61%;
+      --olive-foreground: 40 7% 8%;
+
+      --umber: 28 24% 58%;
+      --umber-foreground: 40 7% 8%;
+
+      --destructive: 10 50% 46%;
+      --destructive-foreground: 40 24% 93%;
+
+      --border: 36 8% 19%;
+      --input: 36 8% 19%;
+      --ring: 132 13% 61%;
+
+      --chart-1: 132 13% 61%;
+      --chart-2: 28 24% 58%;
+      --chart-3: 34 8% 64%;
+      --chart-4: 38 14% 40%;
+      --chart-5: 10 50% 46%;
+   }
+}
+
+@layer base {
+   * {
+      @apply border-border;
+   }
+   html {
+      scroll-behavior: smooth;
+   }
+   body {
+      @apply bg-background text-foreground antialiased;
+      font-feature-settings:
+         'rlig' 1,
+         'calt' 1;
+   }
+   h1,
+   h2,
+   h3,
+   .font-display {
+      font-family: var(--font-fraunces), Georgia, serif;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   html {
+      scroll-behavior: auto;
+   }
+   *,
+   *::before,
+   *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+   }
+}
+
+@layer utilities {
+   .step {
+      counter-increment: step;
+   }
+
+   .step:before {
+      @apply absolute w-9 h-9 bg-muted rounded-full font-mono font-medium text-center text-base inline-flex items-center justify-center -indent-px border-4 border-background;
+      @apply ml-[-50px] mt-[-4px];
+      content: counter(step);
+   }
+}
+
+@media (max-width: 640px) {
+   .container {
+      @apply px-4;
+   }
+}
